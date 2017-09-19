@@ -1,3 +1,3 @@
 Threading is one of those concepts that relatively easy to understand, but often terribly hard to implement correctly. Threads, you see, are separate entities: the only way for them to know what each other is doing is to pass messages (and I'm including waiting on a thread to complete as "passing message") or share objects. But since one thread doesn't know where another thread is at any given moment, it can't blindly make changes to an object the two threads share.
 
-That's where [locks](Deadlocks in Java) come in.
+That's where [locks](Deadlocks-in-Java) come in.
