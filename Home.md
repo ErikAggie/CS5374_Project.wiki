@@ -1,0 +1,1 @@
+This is a semester project for my CS5381 (Verification and Validation) class at Texas Tech University. You're welcome to use what you find here, though with it being a class project I give no guarantees for how well it will work in your situation. :)
