@@ -4,7 +4,7 @@ A deadlock occurs when two threads attempt to acquire locks in different orders.
 For my project, I’ll investigate uncovering deadlocks in Java via static analysis. A static analysis tool can greatly assist a developer avoid deadlocks by looking for potential deadlocks between threads—that is, places in threads where locking happen in different orders.
 
 ## Ways to lock in Java ##
-Note that what's here isn't meant to be a comprehensive list, but it should cover the most common locking techniques in Java.
+Note that what's here isn't meant to be a comprehensive list, but it should cover the most common locking techniques in Java. I used [this page](http://winterbe.com/posts/2015/04/30/java8-concurrency-tutorial-synchronized-locks-examples/) as a reference for this section.
 
 ### synchronized keyword ###
 The easiest to use, and likely the most common, is the `synchronized` block. It looks like this:
@@ -40,3 +40,6 @@ With `ReentrantLock` and all locking done without using `synchronized` blocks, i
 
 ### ReadWriteLock ###
 This lock allows for more fine-grained control over locking. The thinking goes like this: if all you want to do is read information from a protected object, there's no issue if other threads want to read, as well. But anyone wanting to _write_ to that object needs to act alone. `ReadWriteLock` give you this added flexibility with it's `readLock()` and `writeLock()` methods.
+
+### StampedLock ###
+`StampedLock`, introduced in Java 8, adds a different way to lock without blocking. When you call `tryOptimisticRead()`, for example, the call returns immediately. The trick, though, is that you have to _validate_ the lock before you use it. This one likely won't be covered by my project.
