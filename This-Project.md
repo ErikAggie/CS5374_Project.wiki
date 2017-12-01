@@ -20,4 +20,4 @@ The idea here is to walk through a thread's execution (including all branches) i
 ### 4. Observe locking/unlocking and uncover potential deadlocks ###
 The real meat of the project. While walking through a code's execution the tool will observe where locks are acquired (synchronized block, various `lock()` methods, etc.) and and released (synchronized block ends, `unlock()`, etc.) and compare the results of all the threads. If two threads lock objects in different orders, a potential deadlock will be reported.
 
-**ETA: Release 3 (Nov 30, 2017)**
+**ETA: Release 3 (December 6, 2017)**
