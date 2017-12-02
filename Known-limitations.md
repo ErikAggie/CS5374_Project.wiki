@@ -5,3 +5,4 @@ This is a listing of the limitations I'm aware of in the system:
 1. Overloaded methods (public void method(String str) vs. public void method(String str, String str2) aren't supported. I haven't tested it, but I imagine it will simply take the last such declaration and throw out the others.
 1. Methods called from inner classes on the outer class won't be understood (such as OuterClass.this.method()).
 1. The tool assumes all ReentrantLock.tryLock() calls are successful (though you likely couldn't determine this with static analysis regardless).
+1. The tool assumes that the code will not hold a ReadWriteLock's readLock() and writeLock() separately; that is, it will call lock.readLock().lock().
